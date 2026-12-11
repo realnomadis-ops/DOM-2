@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM 2</title>
+    <style>
+        .dark {
+            background-color: #111 !important;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <input id="nama" placeholder="Masukkan nama">
+    <button id="tampilkan">Tampilkan</button>
+    <h2 id="hasil"></h2>
+
+    <button id="darkMode">🌙 Dark Mode</button>
+
+    <h2 id="jumlahLike">0</h2>
+    <button id="like">💗 Like</button>
+
+    <button id="merah">🔴 Merah</button>
+    <button id="biru">🔵 Biru</button>
+
+    <h1 id="judul">Hello World</h1>
+    <button id="ubah">Ubah Judul</button>
+
+    <script>
+        const nama = document.getElementById("nama");
+        const tampilkan = document.getElementById("tampilkan");
+        const hasil = document.getElementById("hasil");
+
+        tampilkan.addEventListener("click", function() {
+            hasil.textContent = "Halo, " + nama.value + "! 👋";
+        });
+
+        const darkMode = document.getElementById("darkMode");
+        darkMode.addEventListener("click", function() {
+            document.body.classList.toggle("dark");
+        });
+
+        const jumlahLike = document.getElementById("jumlahLike");
+        const like = document.getElementById("like");
+        let totalLike = 0;
+
+        like.addEventListener("click", function() {
+            totalLike++;
+            jumlahLike.textContent = totalLike;
+        });
+
+        const merah = document.getElementById("merah");
+        const biru = document.getElementById("biru");
+
+        merah.addEventListener("click", function() {
+            document.body.classList.remove("dark");
+            document.body.style.backgroundColor = "#ffdddd";
+        });
+
+        biru.addEventListener("click", function() {
+            document.body.classList.remove("dark");
+            document.body.style.backgroundColor = "#ddddff";
+        });
+
+        const judul = document.getElementById("judul");
+        const ubah = document.getElementById("ubah");
+
+        ubah.addEventListener("click", function() {
+            judul.textContent = "Selamat Datang Di Website Saya";
+        });
+    </script>
+</body>
+</html>
